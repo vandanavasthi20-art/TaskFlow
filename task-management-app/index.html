@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">T</div>
+      <span>TaskFlow</span>
+    </div>
+
+    <p class="menu-label">WORKSPACE</p>
+
+    <nav>
+      <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+      <a href="#tasks" class="nav-link">☷ My Tasks</a>
+      <a href="#analytics" class="nav-link">▥ Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div>
+          <strong>Student</strong>
+          <small>Personal Workspace</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="dashboard">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1>Dashboard</h1>
+        <p class="subheading">Manage your tasks and track your progress.</p>
+      </div>
+
+      <button class="primary-btn" id="addTaskBtn">
+        ＋ Add New Task
+      </button>
+    </header>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-panel">
+      <div>
+        <p class="welcome-label">YOUR PRODUCTIVITY SPACE</p>
+        <h2>Stay organised. Achieve more.</h2>
+        <p>Keep track of your academic work, projects and deadlines.</p>
+      </div>
+
+      <div class="welcome-symbol">✓</div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total Tasks</span>
+          <span class="stat-icon blue">▦</span>
+        </div>
+        <h2 id="totalTasks">0</h2>
+        <p>All your tasks</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Completed</span>
+          <span class="stat-icon green">✓</span>
+        </div>
+        <h2 id="completedTasks">0</h2>
+        <p>Successfully finished</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>In Progress</span>
+          <span class="stat-icon purple">◷</span>
+        </div>
+        <h2 id="progressTasks">0</h2>
+        <p>Currently working on</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Pending</span>
+          <span class="stat-icon orange">◉</span>
+        </div>
+        <h2 id="pendingTasks">0</h2>
+        <p>Waiting to be started</p>
+      </article>
+
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="overview-grid">
+
+      <!-- OVERALL PROGRESS -->
+      <article class="panel progress-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Overall Progress</h3>
+            <p>Your task completion overview</p>
+          </div>
+
+          <span class="subtle-tag">All tasks</span>
+        </div>
+
+        <div class="progress-number">
+          <strong id="completionPercent">0%</strong>
+          <span>completed</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="progress-legend">
+          <span>
+            <i class="dot green-dot"></i>
+            Completed
+            <b id="completedLegend">0</b>
+          </span>
+
+          <span>
+            <i class="dot blue-dot"></i>
+            In Progress
+            <b id="progressLegend">0</b>
+          </span>
+
+          <span>
+            <i class="dot orange-dot"></i>
+            Pending
+            <b id="pendingLegend">0</b>
+          </span>
+        </div>
+
+      </article>
+
+      <!-- PRIORITY OVERVIEW -->
+      <article class="panel priority-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Priority Overview</h3>
+            <p>Tasks by priority level</p>
+          </div>
+        </div>
+
+        <div class="priority-row">
+          <span class="priority-name">
+            <i class="dot red-dot"></i> High
+          </span>
+
+          <div class="mini-track">
+            <div id="highBar" class="mini-fill high-fill"></div>
+          </div>
+
+          <strong id="highCount">0</strong>
+        </div>
+
+        <div class="priority-row">
+          <span class="priority-name">
+            <i class="dot orange-dot"></i> Medium
+          </span>
+
+          <div class="mini-track">
+            <div id="mediumBar" class="mini-fill medium-fill"></div>
+          </div>
+
+          <strong id="mediumCount">0</strong>
+        </div>
+
+        <div class="priority-row">
+          <span class="priority-name">
+            <i class="dot green-dot"></i> Low
+          </span>
+
+          <div class="mini-track">
+            <div id="lowBar" class="mini-fill low-fill"></div>
+          </div>
+
+          <strong id="lowCount">0</strong>
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- NEW: TASK ANALYTICS CHARTS -->
+    <section class="charts-section" id="analytics">
+
+      <div class="section-heading">
+        <div>
+          <h2>Task Analytics</h2>
+          <p>Visual overview of your tasks</p>
+        </div>
+
+        <span class="subtle-tag">Live Analytics</span>
+      </div>
+
+      <div class="charts-grid">
+
+        <!-- STATUS DONUT CHART -->
+        <article class="chart-card">
+          <h3>Task Status</h3>
+          <p>Distribution of your tasks</p>
+
+          <canvas
+            id="statusChart"
+            aria-label="Donut chart showing completed, in progress and pending tasks">
+          </canvas>
+        </article>
+
+        <!-- PRIORITY BAR CHART -->
+        <article class="chart-card">
+          <h3>Task Priority</h3>
+          <p>Tasks grouped by priority level</p>
+
+          <canvas
+            id="priorityChart"
+            aria-label="Bar chart showing high, medium and low priority tasks">
+          </canvas>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- TASK TABLE -->
+    <section class="panel tasks-panel" id="tasks">
+
+      <div class="panel-heading task-heading">
+        <div>
+          <h3>Recent Tasks</h3>
+          <p>View and manage your latest tasks</p>
+        </div>
+
+        <span class="subtle-tag" id="taskCountLabel">0 tasks</span>
+      </div>
+
+      <!-- SEARCH AND FILTERS -->
+      <div class="toolbar">
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search tasks...">
+
+        <select id="statusFilter">
+          <option value="all">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+        <select id="priorityFilter">
+          <option value="all">All Priorities</option>
+          <option value="High">High Priority</option>
+          <option value="Medium">Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+
+      </div>
+
+      <!-- TASK TABLE -->
+      <div class="table-wrapper">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Due Date</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="taskTableBody"></tbody>
+        </table>
+
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty-state">
+        <div>☷</div>
+        <h3>No tasks found</h3>
+        <p>Add a task or change your search filters.</p>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      TaskFlow · Student Task Management System
+    </footer>
+
+  </main>
+</div>
+
+<!-- ADD / EDIT TASK MODAL -->
+<div class="modal" id="taskModal">
+
+  <div class="modal-content">
+
+    <div class="modal-heading">
+      <div>
+        <h2 id="modalTitle">Add New Task</h2>
+        <p>Enter your task details below.</p>
+      </div>
+
+      <button
+        class="close-btn"
+        id="closeModalBtn"
+        type="button">
+        ×
+      </button>
+    </div>
+
+    <form id="taskForm">
+
+      <input type="hidden" id="taskId">
+
+      <label for="taskTitle">Task Title</label>
+      <input
+        type="text"
+        id="taskTitle"
+        placeholder="Enter task title"
+        required>
+
+      <label for="taskDescription">Description</label>
+      <textarea
+        id="taskDescription"
+        placeholder="Describe your task">
+      </textarea>
+
+      <div class="form-row">
+
+        <div>
+          <label for="taskDueDate">Due Date</label>
+          <input type="date" id="taskDueDate" required>
+        </div>
+
+        <div>
+          <label for="taskPriority">Priority</label>
+
+          <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+      </div>
+
+      <label for="taskStatus">Status</label>
+
+      <select id="taskStatus">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="secondary-btn"
+          id="cancelBtn">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-btn">
+          Save Task
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
